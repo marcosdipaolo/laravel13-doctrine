@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Interfaces\Repositories as RepositoryInterfaces;
+use App\Interfaces\Services as ServiceInterfaces;
+use App\Repositories;
+use App\Services;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -11,6 +15,13 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+
+    public array $bindings = [
+        // Services
+        ServiceInterfaces\AuthApi::class => Services\AuthService::class,
+        // Repositories
+        RepositoryInterfaces\UserRepository::class => Repositories\DoctrineUserRepository::class
+    ];
     /**
      * Register any application services.
      */

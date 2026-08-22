@@ -6,10 +6,12 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Str;
+use JsonSerializable;
+use Override;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'users')]
-class User implements Authenticatable
+class User implements Authenticatable, JsonSerializable
 {
     #[ORM\Id]
     #[ORM\Column(type: Types::GUID, unique: true)]
@@ -38,43 +40,53 @@ class User implements Authenticatable
         $this->id = Str::uuid();
     }
 
-    #[\Override]
+    #[Override]
+    public function jsonSerialize(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+        ];
+    }
+
+    #[Override]
     public function getAuthIdentifierName(): string
     {
         return 'id';
     }
 
-    #[\Override]
+    #[Override]
     public function getAuthIdentifier(): mixed
     {
         return $this->id;
     }
 
-    #[\Override]
+    #[Override]
     public function getAuthPasswordName(): string
     {
         return 'password';
     }
 
-    #[\Override]
+    #[Override]
     public function getAuthPassword(): string
     {
         return $this->password;
     }
 
-    #[\Override]
+    #[Override]
     public function getRememberToken(): ?string
     {
         return null; // Implementar solo si usas la casilla "recuérdame"
     }
 
-    #[\Override]
+    #[Override]
     public function setRememberToken($value): void
     {
         // Implementar solo si usas la casilla "recuérdame"
     }
 
-    #[\Override]
+    #[Override]
     public function getRememberTokenName(): string
     {
         return '';
@@ -108,13 +120,13 @@ class User implements Authenticatable
     #[ORM\PrePersist]
     public function prePersist(): void
     {
-        $this->created_at = new \DateTime();
-        $this->updated_at = new \DateTime();
+        $this->created_at = new \DateTime;
+        $this->updated_at = new \DateTime;
     }
 
     #[ORM\PreUpdate]
     public function preUpdate(): void
     {
-        $this->updated_at = new \DateTime();
+        $this->updated_at = new \DateTime;
     }
 }

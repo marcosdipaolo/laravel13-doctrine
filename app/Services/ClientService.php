@@ -16,7 +16,7 @@ class ClientService
         return $this->clientRepository->findAll();
     }
 
-    public function createClient(CreateClientData $data): mixed
+    public function createClient(CreateClientData $data): void
     {
         // return $this->clientRepository->createClient
     }

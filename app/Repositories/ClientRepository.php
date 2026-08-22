@@ -15,6 +15,4 @@ class ClientRepository extends EntityRepository
     {
         parent::__construct($em, $em->getClassMetadata(Client::class));
     }
-
-    public function createClient() {}
 }
