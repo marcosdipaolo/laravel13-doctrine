@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Entities\User;
 
 return [
 
@@ -63,7 +63,7 @@ return [
 
     'providers' => [
         'users' => [
-            'driver' => 'eloquent',
+            'driver' => 'doctrine_provider',
             'model' => env('AUTH_MODEL', User::class),
         ],
 
