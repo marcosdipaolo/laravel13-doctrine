@@ -4,7 +4,7 @@ namespace App\Interfaces\Repositories;
 
 use App\Entities\User;
 
-interface UserRepository
+interface UserRepository extends RepositoryInterface
 {
     public function createUser(User $user, bool $flush = true): User;
 }

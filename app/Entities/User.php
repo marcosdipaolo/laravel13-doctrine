@@ -120,13 +120,41 @@ class User implements Authenticatable, JsonSerializable
     #[ORM\PrePersist]
     public function prePersist(): void
     {
-        $this->created_at = new \DateTime;
-        $this->updated_at = new \DateTime;
+        $this->created_at = new \DateTime();
+        $this->updated_at = new \DateTime();
     }
 
     #[ORM\PreUpdate]
     public function preUpdate(): void
     {
-        $this->updated_at = new \DateTime;
+        $this->updated_at = new \DateTime();
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    /**
+     * Convert the entity into a native PHP array.
+     * Excludes sensitive data like the password hash.
+     */
+    public function toArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+        ];
+    }
+
+    public function getId(): string
+    {
+        return  $this->id;
+    }
+
+    public function getEmail(): string
+    {
+        return  $this->email;
     }
 }
