@@ -46,14 +46,9 @@ class AppServiceProvider extends ServiceProvider
 
             // 4. Mirror database configuration array elements from config/database.php
             $laravelDb = config('database.connections.mysql');
-            $dbHost = $laravelDb['host'] ?? '127.0.0.1';
-            if (app()->runningInConsole() && $dbHost === 'mysql') {
-                $dbHost = '127.0.0.1';
-            }
-
             $dbParams = [
                 'driver' => 'pdo_mysql',
-                'host' => $dbHost,
+                'host' => $laravelDb['host'],
                 'port' => $laravelDb['port'],
                 'user' => $laravelDb['username'],
                 'password' => $laravelDb['password'],
